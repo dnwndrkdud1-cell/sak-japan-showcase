@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a0a0a">
+<title>SAK（朔）｜韓国・世宗の蒸留酒｜非公式の提案用デモ</title>
+<meta name="description" content="公開情報をもとに制作した、韓国の蒸留酒SAKを紹介する非公式の提案用デモ。商品の販売は行っていません。">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="SAK（朔）｜非公式の提案用デモ">
+<meta property="og:description" content="韓国・世宗の蒸留酒。製造元とは別に制作した非公式のデモです。">
+<link rel="icon" href="art/phase.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="words.js" defer></script>
+<script src="light.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/></symbol>
+ <symbol id="arrow" viewBox="0 0 54 16"><path d="M0 8H52L43 1"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="M3 3L21 21M3 21L21 3"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M12 22V2L5 9M12 2L19 9"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5V19 M16 5V19" stroke-width="3"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4L19 12L6 20Z" fill="currentColor"/></symbol>
+ <symbol id="replay" viewBox="0 0 24 24"><path d="M5 8a8.3 8.3 0 1 1-1 6M5 2v6h6" stroke-width="1.6"/></symbol>
+</svg>
+<div id="gate" role="main">
+ <div class="gate-sky" aria-hidden="true"><div><canvas class="aureole"></canvas></div></div>
+ <div class="gate-top">
+   <span class="wordmark">SAK<i>朔</i></span>
+   <div class="lang"></div>
+ </div>
+ <div id="verify">
+   <div class="phases" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <p class="micro" lang="en">Age verification</p>
+   <h1 data-t="ageQ">20歳以上ですか？</h1>
+   <p class="warn" data-t="warning">お酒は20歳になってから。20歳未満の飲酒は法律で禁止されています。</p>
+   <div class="age-actions"><button id="yes" data-t="ageYes">はい、20歳以上です</button><button id="no" data-t="ageNo">いいえ、退出します</button></div>
+   <noscript>閲覧にはJavaScriptを有効にしてください。</noscript>
+ </div>
+ <div id="blocked" hidden>
+  <h1 data-t="ageBlocked"></h1>
+  <p class="warn" data-t="warning"></p>
+  <button class="under" id="back" data-t="back"></button>
+ </div>
+ <div class="gate-foot"><span data-t="disclaimer">製造元とは別に制作した非公式の提案用デモです。</span></div>
+</div>
+
+<div id="app" hidden>
+ <a class="skip" href="#philosophy" data-t="skip"></a>
+ <header id="bar">
+  <div class="brand-lock"><a class="wordmark" href="#home" data-label="home">SAK<i>朔</i></a><span data-t="concept"></span></div>
+  <nav class="desktop" data-label="nav"></nav>
+  <div class="utilities"><div class="lang"></div>
+   <button id="menuOpen" class="menu-lines" data-label="nav" aria-haspopup="dialog"><span></span><span></span></button>
+  </div>
+ </header>
+ <main>
+  <section id="home" tabindex="-1" aria-labelledby="hero-title">
+   <div class="scene" aria-hidden="true">
+    <div id="aura"></div>
+    <div id="disc"><div class="eclipse"><canvas class="aureole"></canvas></div><div class="glint"></div></div>
+    <div id="ocean"><canvas id="tide"></canvas></div>
+    <canvas id="dust"></canvas>
+    <div id="product">
+     <div id="reflection"></div>
+     <div id="glass"><img id="bottle" src="art/vessel.svg" alt="" fetchpriority="high"><canvas id="beam" width="400" height="1200"></canvas></div>
+    </div>
+    <canvas id="orbit"></canvas>
+   </div>
+   <div class="hero-text">
+    <p class="micro rule" lang="en">Korean distilled spirit</p>
+    <h1 id="hero-title">SAK<small>朔</small></h1>
+    <p class="tag" data-t="heroLine"></p>
+    <p class="intro" data-t="heroIntro"></p>
+    <a class="under" href="#lineup"><span data-t="discover"></span><svg><use href="#arrow"/></svg></a>
+   </div>
+   <a class="illustration-note" data-t="image" id="hero-source" href="https://044yangjo.com/Product" target="_blank" rel="noopener noreferrer"></a>
+   <div class="place micro" lang="en">Sejong <b></b> Korea</div>
+   <div class="film">
+    <div class="player"><button id="motion" class="round"><svg><use href="#pause"/></svg></button>
+     <span id="clock">00:00</span><span class="timeline"><i></i></span><span>00:15</span>
+    </div>
+    <a class="scroll micro" href="#philosophy" data-label="scroll"><span lang="en">Scroll</span><svg><use href="#up"/></svg></a>
+    <div class="chapters"><button data-frame="0"><i></i>01</button><button data-frame="5"><i></i>02</button><button data-frame="10"><i></i>03</button></div>
+   </div>
+  </section>
+  <section id="philosophy" class="split charcoal">
+   <figure class="photo reveal"><img src="art/nocturne.svg" alt="" loading="lazy"></figure>
+   <div class="copy reveal">
+    <p class="micro rule" lang="en">01　 Philosophy</p>
+    <h2 data-t="philoHead"></h2>
+    <p data-t="philoText"></p>
+    <div class="phases" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   </div>
+  </section>
+  <section id="process" class="split">
+   <div class="copy reveal">
+    <p class="micro rule" lang="en">02　 Craft</p>
+    <h2 data-t="methodHead"></h2>
+    <div class="steps">
+     <button data-step="1" aria-expanded="true" aria-controls="st1"><small>01</small><span data-t="step1"></span></button>
+     <p id="st1" data-t="step1Text"></p>
+     <button data-step="2" aria-expanded="false" aria-controls="st2"><small>02</small><span data-t="step2"></span></button>
+     <p id="st2" data-t="step2Text" hidden></p>
+     <button data-step="3" aria-expanded="false" aria-controls="st3"><small>03</small><span data-t="step3"></span></button>
+     <p id="st3" data-t="step3Text" hidden></p>
+    </div>
+    <p class="recipe"><strong data-t="ingredients"></strong><span data-t="ingredientText"></span></p>
+   </div>
+   <figure class="make photo reveal">
+    <img src="art/rice.svg" loading="lazy" alt="" class="active">
+    <img src="art/fermentation.svg" loading="lazy" alt="">
+    <img src="art/still.svg" loading="lazy" alt="">
+   </figure>
+  </section>
+  <section id="lineup">
+   <div class="collection-head reveal">
+    <div><p class="micro rule" lang="en">03　 Collection</p><h2 data-t="lineup"></h2></div>
+    <div id="filters" role="group" data-label="lineup">
+     <button data-filter="all" data-t="all" aria-pressed="true"></button>
+     <button data-filter="bottles" data-t="bottles" aria-pressed="false"></button>
+     <button data-filter="limited" data-t="limited" aria-pressed="false"></button>
+     <button data-filter="mini" data-t="mini" aria-pressed="false"></button>
+     <button data-filter="gifts" data-t="gifts" aria-pressed="false"></button>
+    </div>
+   </div>
+   <div id="catalog"></div>
+   <div class="fineprint"><p data-t="tradeNote"></p><a target="_blank" rel="noopener noreferrer" href="https://044yangjo.com/Product" class="source" data-t="originLink"></a></div>
+  </section>
+  <section id="gifts" class="charcoal">
+    <figure class="pair">
+     <div class="duet"><img src="art/vessel.svg" loading="lazy" alt=""><img src="art/vessel.svg" loading="lazy" alt=""></div>
+     <figcaption class="illustration-note" data-t="image"></figcaption>
+    </figure>
+    <div class="copy reveal">
+     <p class="micro rule" lang="en">04　 Gifts</p>
+     <h2 data-t="giftHead"></h2>
+     <p data-t="giftText"></p>
+     <a class="under" id="seeGifts" href="#lineup"><span data-t="discover"></span><svg><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+  <section id="story">
+   <div class="split">
+    <figure class="photo reveal"><img src="art/sejong.svg" alt="" loading="lazy"></figure>
+    <div class="copy reveal"><p class="micro rule" lang="en">05　 Origin</p>
+     <h2 data-t="storyHead"></h2>
+     <p data-t="storyText"></p>
+     <p class="place-line micro" lang="en">044Yangjo　 /　 Jochiwon</p>
+    </div>
+   </div>
+   <div class="honors reveal">
+    <h3 data-t="awards"></h3>
+    <div><p><time>2025</time><strong>SAK 30</strong><span data-t="award30"></span></p>
+     <p><time>2026</time><strong>SAK BLACK 50</strong><span data-t="award50"></span></p></div>
+   </div>
+  </section>
+  <section id="trade" class="charcoal">
+   <div class="copy reveal">
+    <p class="micro" lang="en">06　 Trade</p>
+    <h2 data-t="tradeHead"></h2>
+    <p data-t="tradeText"></p>
+    <button class="under" id="tradeOpen"><span data-t="tradeCTA"></span><svg><use href="#arrow"/></svg></button>
+   </div>
+  </section>
+ </main>
+ <footer>
+   <div><a class="wordmark" href="#home" data-label="top">SAK<i>朔</i></a>
+    <button id="creditsOpen" data-t="rights"></button><button id="exit" data-t="exit"></button>
+    <a class="round" href="#home" data-label="top"><svg><use href="#up"/></svg></a>
+   </div>
+   <p data-t="tradeNote"></p>
+   <div class="foot-end"><span data-t="warning"></span><span data-t="demoCaption"></span></div>
+ </footer>
+
+ <dialog id="menu" data-label="nav"><button class="close" data-label="close"><svg><use href="#x"/></svg></button>
+  <p class="micro" lang="en">Index</p><nav></nav><button id="menuCredits" data-t="rights"></button><p data-t="demoCaption"></p>
+ </dialog>
+ <dialog id="detail" aria-labelledby="detail-name">
+  <button class="close" data-label="close"><svg><use href="#x"/></svg></button>
+  <div class="detail-pane">
+   <figure><div id="bigPic"></div><figcaption class="illustration-note" data-t="image"></figcaption></figure>
+   <div class="info"><p class="micro" id="detail-count"></p><h2 id="detail-name"></h2><div id="spec"></div><p id="desc"></p>
+   <a data-t="source" target="_blank" rel="noopener noreferrer" class="source"></a>
+   <div class="browse"><button id="prev" class="round" data-label="prev"><svg><use href="#up"/></svg></button>
+    <button id="next" class="round" data-label="next"><svg><use href="#up"/></svg></button><small data-t="demoCaption"></small></div>
+   </div>
+  </div>
+ </dialog>
+ <dialog id="business" aria-labelledby="biz">
+  <button class="close" data-label="close"><svg><use href="#x"/></svg></button>
+  <p class="micro" lang="en">Trade</p><h2 id="biz" data-t="tradeHead"></h2>
+  <p data-t="tradeDetails"></p><p data-t="tradeNote"></p>
+  <a target="_blank" rel="noopener noreferrer" href="https://044yangjo.com/" class="source" data-t="contactSource"></a>
+ </dialog>
+ <dialog id="credits" aria-labelledby="rightsHead">
+  <button class="close" data-label="close"><svg><use href="#x"/></svg></button>
+  <p class="micro" lang="en">Independent design concept</p><h2 id="rightsHead" data-t="rights"></h2>
+  <p data-t="sourceNote"></p><p data-t="tradeNote"></p>
+  <div class="refs">
+   <a target="_blank" rel="noopener noreferrer" class="source" href="https://044yangjo.com/" data-t="maker"></a>
+   <a target="_blank" rel="noopener noreferrer" class="source" href="https://044yangjo.com/Product" data-t="catalog"></a>
+   <a target="_blank" rel="noopener noreferrer" class="source" href="https://jp.japan.k-expo.org/brand-exhibition-2026/?bmode=view&amp;idx=170609128" data-t="expo"></a>
+   <a target="_blank" rel="noopener noreferrer" class="source" href="https://www.nta.go.jp/taxes/sake/hyoji/kijun/gaiyo/04.htm" data-t="nta"></a>
+  </div>
+ </dialog>
+</div>
+</body>
+</html>
